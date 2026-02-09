@@ -19,3 +19,11 @@ body {
   color: var(--primary-text);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.secondary-text {
+  color: var(--secondary-text) !important;
+}
+
+.typing-text {
+
+}
