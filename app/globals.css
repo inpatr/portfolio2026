@@ -20,6 +20,11 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.page-headline {
+  font-size: 48px;
+  text-decoration-line: underline;
+}
+
 .secondary-text {
   color: var(--secondary-text) !important;
 }
