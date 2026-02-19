@@ -4,19 +4,20 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTypewriter } from "@/hooks/useTypewriter";
 
-function showNextPrompt(elementId: string){
-  const domElement: HTMLParagraphElement = document.getElementById(elementId)
-  console.log(domElement);
-  if (domElement) {
-    domElement.style.display = "block";
-  }
-}
 
 export default function Home() {
   const router = useRouter();
 
   const [showSecondPrompt, setShowSecondPrompt] = useState(false);
+  const [showThirdPrompt, setShowThirdPrompt] = useState(false);
   const [showNav, setShowNav] = useState(false);
+  const [showCursor, setShowCursor] = useState(false);
+  
+  function handleNavAnimation() {
+    setTimeout(() => setShowNav(true), 300);
+    setTimeout(() => setShowThirdPrompt(true), 1000);
+    setTimeout(() => setShowCursor(true), 1500);
+  }
 
   const cdFirstTyped = useTypewriter(
     "cd /inga-traub",
@@ -29,7 +30,7 @@ export default function Home() {
     "ls",
     200,
     true,
-    () => setShowNav(true)
+    () => handleNavAnimation()
   )
 
   return (
@@ -40,7 +41,7 @@ export default function Home() {
             <p className={`secondary-text ${showSecondPrompt ? "block" : "hidden"}`}>$ ~/inga-traub/</p><p className="px-4">{lsSecondTyped}</p></div>
           <div className={`py-2 ${showNav ? "block" : "hidden"}`}>
             <Link href="/developer">developer/</Link><p>bio/</p><p>contact/</p><p>likeable-things/</p></div>
-         <div className="flex flex-row py-2"><p className="secondary-text">$ ~/inga-traub/</p><p className="px-4 cursor">|</p></div>
+         <div className="flex flex-row py-2"><p className={`secondary-text ${showThirdPrompt ? "block" : "hidden"}`}>$ ~/inga-traub/</p><p className={`px-4 ${showCursor ? "cursor" : "hidden"}`}>|</p></div>
       </main>
     </div>
   );
