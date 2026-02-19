@@ -27,8 +27,6 @@ export default function Home() {
     );
 
   useEffect(() => {
-      console.log("navTarget:", navTarget);
-  console.log("navFinished:", navFinished);
     if (!navCommand) return;
     if (!navFinished) return;
 
